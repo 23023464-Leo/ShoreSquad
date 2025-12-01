@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0277BD">
+  <meta name="description" content="ShoreSquad — Rally your crew, track weather, and hit the next beach cleanup with our map-first app.">
+  <title>ShoreSquad — Rally your crew</title>
+  <!-- Leaflet (lightweight interactive maps) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" crossorigin=""/>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="#" class="logo">ShoreSquad</a>
+      <nav class="nav" aria-label="Main Navigation">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="#map">Map</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#weather">Weather</a></li>
+          <li><a href="#join">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="inner">
+        <h1 id="hero-heading">Rally your crew. Clean our beaches.</h1>
+        <p class="lead">Use ShoreSquad to find cleanups, check weather, plan with your friends, and track impact.</p>
+        <a class="btn primary" href="#join">Get started</a>
+        <div class="stats-row" role="region" aria-label="impact stats">
+          <div class="stat">
+            <div class="stat-value">2500</div>
+            <div class="stat-label">Pounds Collected</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">45</div>
+            <div class="stat-label">Beaches Cleaned</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">350</div>
+            <div class="stat-label">Squad Members</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="map-section" aria-labelledby="map-heading">
+      <div class="inner">
+        <h2 id="map-heading">Find a cleanup near you</h2>
+        <div class="map-container" id="mapContainer" aria-label="Map showing upcoming cleanups" role="region">
+          <div id="map" style="height:100%;width:100%" aria-hidden="false"></div>
+          <div class="map-overlay">
+            <button id="centerBtn" class="btn">Center on me</button>
+            <div id="weatherCard" class="weather-card" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="events" aria-labelledby="events-heading">
+      <div class="inner">
+        <h2 id="events-heading">Upcoming cleanups</h2>
+        <ul id="eventList" class="event-list" role="list">
+          <!-- JavaScript will populate events -->
+        </ul>
+      </div>
+    </section>
+
+    <section id="join" class="join" aria-labelledby="join-heading">
+      <div class="inner">
+        <h2 id="join-heading">Join the squad</h2>
+        <form id="joinForm" class="form" aria-label="Join form">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <button type="submit" class="btn primary">Join</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; <span id="year"></span> ShoreSquad — Community beach cleanups and weather-aware planning.</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

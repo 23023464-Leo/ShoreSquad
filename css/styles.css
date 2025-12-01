@@ -1,0 +1,75 @@
+/* ShoreSquad styles */
+:root{
+  --brand-primary:#0277BD; /* Deep Sea Blue */
+  --brand-secondary:#00BFA5; /* Seafoam/Turquoise */
+  --accent:#FF6F61; /* Coral */
+  --accent-cta:#0B77A4;
+  --sand:#F3E9DC; /* Sandy neutral */
+  --text:#0B2D3E; /* Charcoal for accessible text */
+  --muted:#6E8593;
+  --bg:#FFFFFF;
+  --max-width:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg)}
+
+.inner{max-width:var(--max-width);margin:0 auto;padding:1rem}
+
+.site-header{background:linear-gradient(90deg,var(--brand-primary) 0%,var(--brand-secondary) 100%);color:white;padding:0.5rem 0}
+.site-header .logo{font-weight:700;font-size:1.125rem;text-decoration:none;color:white}
+.nav{float:right}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.nav-list a{color:white;text-decoration:none}
+.nav-toggle{display:none}
+
+.hero{padding:3rem 0;background-image:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.6));text-align:center}
+.hero .lead{font-size:1.125rem;color:var(--muted)}
+.btn{display:inline-block;background:transparent;border:none;padding:0.625rem 1rem;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);color:white;font-weight:700}
+/* Hero stats */
+.stats-row{display:flex;gap:1rem;justify-content:center;margin-top:1.25rem}
+.stat{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,245,245,0.9));padding:1rem;border-radius:12px;min-width:160px;box-shadow:0 6px 14px rgba(11,45,62,0.06);}
+.stat-value{font-size:1.25rem;font-weight:700;color:var(--accent-cta)}
+.stat-label{font-size:0.9rem;color:var(--muted)}
+
+.map-section{padding:2rem 0}
+.map-container{height:420px;background:linear-gradient(180deg,#E8F7FC,#E3FFF6);border-radius:12px;position:relative;display:block;border:1px solid rgba(11,45,62,0.06);overflow:hidden}
+.map-container #map{height:100%;width:100%}
+.map-overlay{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center}
+.map-overlay{z-index:600}
+.weather-card{background:rgba(255,255,255,0.9);padding:0.75rem;border-radius:8px;min-width:160px}
+.map-overlay .btn{background:white;color:var(--brand-primary);padding:0.35rem 0.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 14px rgba(11,45,62,0.04)}
+
+.events{padding:1.5rem 0}
+.event-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px,1fr));gap:1rem}
+.event-list li{background:var(--sand);padding:1rem;border-radius:8px;border:1px solid rgba(2,119,189,0.06);display:flex;flex-direction:column;gap:8px}
+.event-list li:hover{transform:translateY(-2px);transition:transform 0.2s;cursor:pointer}
+.event-list li.highlight{border-left:6px solid #00BFA5}
+.event-card-controls{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.event-meta{display:flex;gap:0.5rem;align-items:center;color:var(--muted);font-size:0.9rem}
+.join-btn{background:var(--brand-primary);color:#fff;padding:0.5rem 0.75rem;border-radius:8px}
+.event-item .event-date{background:#fff;padding:6px 8px;border:1px solid rgba(0,0,0,0.04);border-radius:8px}
+.event-item .event-sub{color:var(--muted);font-size:0.9rem}
+.event-item .meta-left{display:flex;gap:8px;align-items:center}
+.event-list li .fa, .event-list li .fa-solid {color:var(--brand-primary);}
+
+.join{padding:1.5rem 0}
+.form{display:grid;gap:0.5rem;max-width:500px}
+.form input{padding:0.75rem;border:1px solid #D8E6ED;border-radius:6px}
+
+.site-footer{padding:1rem 0;background:#F7F9FB;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:800px){
+  .nav-list{display:none}
+  .nav-toggle{display:inline-block;background:transparent;color:white;border:1px solid rgba(255,255,255,0.15);padding:0.4rem;border-radius:6px}
+  .inner{padding:1rem}
+  .hero{padding:2rem 0}
+}
+
+/* Focus styles for accessibility */
+a:focus, button:focus, input:focus{outline:3px solid rgba(2,119,189,0.15);outline-offset:2px}
+
+/* Utility */
+.hidden{display:none}

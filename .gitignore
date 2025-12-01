@@ -1,0 +1,15 @@
+# Node deps
+node_modules/
+
+# macOS and editor
+.DS_Store
+.vscode/
+
+# build outputs
+dist/
+build/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
